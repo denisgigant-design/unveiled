@@ -1,4 +1,4 @@
-// Unveiled Bible — five user-supplied open-book layouts, dark-parchment editions.
+// Unveiled Bible — ten open-book layouts, dark-parchment editions.
 // The SVG has the same 1536×1024 logical coordinate space as the existing
 // turning-sheet mesh, but is rendered at the artwork's natural 4:3 ratio.
 // Only paper moves during a turn; the clasps, binding and silver frame remain fixed.
@@ -11,7 +11,7 @@ const paperShape = `M210 52 C284 39 551 36 677 41 C733 36 762 51 768 81
  L211 850 Q${claspClearance} 850 ${claspClearance} 827 L${claspClearance} 83 Q${claspClearance} 59 210 52 Z`;
 
 export function openBookImage(colour) {
-  const valid = ['navy','pink','red','green','purple'];
+  const valid = ['navy','pink','red','green','purple','gold','teal','amber','cream','black'];
   return `assets/bible-open-${valid.includes(colour) ? colour : 'navy'}.webp`;
 }
 

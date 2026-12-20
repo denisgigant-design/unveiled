@@ -100,6 +100,11 @@
 [data-book-colour="red"]{--bible-swatch:#ff7179;--bible-glow:#d63c4677;--bible-accent:#7d2931;--bible-leather:#39151c;--book-parchment:#f0a3a3}
 [data-book-colour="green"]{--bible-swatch:#4cdb9e;--bible-glow:#23a76e77;--bible-accent:#23644d;--bible-leather:#102e29;--book-parchment:#a6d6ae}
 [data-book-colour="purple"]{--bible-swatch:#c591ff;--bible-glow:#8c4be377;--bible-accent:#5e348d;--bible-leather:#27193f;--book-parchment:#ccb6f1}
+[data-book-colour="gold"]{--bible-swatch:#e8b93e;--bible-glow:#c9931f77;--bible-accent:#7a5a14;--bible-leather:#3a2a08;--book-parchment:#f0d48a}
+[data-book-colour="teal"]{--bible-swatch:#2fd4c4;--bible-glow:#149e8f77;--bible-accent:#0f5f5c;--bible-leather:#062e2c;--book-parchment:#9fe0d8}
+[data-book-colour="amber"]{--bible-swatch:#f59a3c;--bible-glow:#d9771677;--bible-accent:#8a4b12;--bible-leather:#38200a;--book-parchment:#f2c48d}
+[data-book-colour="cream"]{--bible-swatch:#f3e5c3;--bible-glow:#d9c48f77;--bible-accent:#8a744a;--bible-leather:#4a3f2a;--book-parchment:#f7ecd2}
+[data-book-colour="black"]{--bible-swatch:#565d66;--bible-glow:#6b728077;--bible-accent:#2b2f36;--bible-leather:#0c0d10;--book-parchment:#c9ccd4}
 #reader-workspace .book-colour-choices{margin:12px 0 5px}
 /* A swipe turns the leaf, while an up/down drag scrolls the document. */
 #reader-workspace :is(.book-spread,.paper-page,.verse-text,.verse-line){touch-action:pan-y pinch-zoom}
@@ -208,7 +213,7 @@
 :is(.swipe-leaf,.flip-still,.flip-front,.flip-back)>.book-leaf-art{display:block}
 .book-leaf-shade{fill:#101b2c;opacity:var(--swipe-shade,0)}
 
-/* A shared text rectangle fits inside the ornaments of all five designs. */
+/* A shared text rectangle fits inside the ornaments of all ten designs. */
 .book-page-content{
   position:absolute;inset:18.9% 7.7% 26.3% 42.7%;min-width:0;min-height:0;
   display:flex;flex-direction:column
@@ -260,3 +265,12 @@
   #reader-workspace .book-page-content .paper-running,.book-measure .paper-running{margin-bottom:6px;padding-bottom:4px}
   #reader-workspace .book-page-content .chapter-heading,.book-measure .chapter-heading{margin-bottom:6px}
 }
+
+/* Ten editions: reader swatches wrap instead of overflowing the glass footer. */
+body[data-page="bible"] #reader-workspace .reader-glass-footer{flex-wrap:wrap}
+body[data-page="bible"] #reader-workspace .reader-glass-footer .book-colour-choices{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media(max-width:850px){
+  body[data-page="bible"] #reader-workspace .reader-glass-footer{flex-wrap:wrap;justify-content:center}
+}
+/* Cream edition pages are light, so the reading ink goes dark. */
+body[data-book-colour="cream"] #reader-workspace .book-shell{--book-ink:#3a2f1c!important;--book-notes:#5c4c30!important;--book-rule:#5c4c3066!important}

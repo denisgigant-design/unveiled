@@ -1,6 +1,6 @@
 import {paginateMeasured,balanceFinalSpread} from './book-layout.mjs?v=unveiled31';
 import {esc,chapterVerseHTML} from './core.mjs';
-import {syncBookArtwork} from './book-art.mjs?v=unveiled38';
+import {syncBookArtwork} from './book-art.mjs?v=unveiled40';
 
 export function paperHeading(book, edition, chapter) {
   return `<div class="paper-running"><span>${esc(book)}</span><span>${esc(edition)}</span></div>${chapter
@@ -40,7 +40,7 @@ export function measureBook(verses, actual, options, {book, edition, chapter}) {
   } finally {wrapper.remove();}
 }
 
-const bookColours={navy:'Blue',pink:'Pink',red:'Red',green:'Green',purple:'Purple'};
+const bookColours={navy:'Blue',pink:'Pink',red:'Red',green:'Green',purple:'Purple',gold:'Gold',teal:'Teal',amber:'Amber',cream:'Cream',black:'Black'};
 
 export function bookColour(ctx){
  const stored=ctx.read('book-colour','navy');
@@ -212,7 +212,7 @@ function motionAllowed(){return document.body.dataset.motion!=='off' && !matchMe
 const radians=angle=>angle*Math.PI/180;
 let pendingTurn=null;
 
-// All five Bible designs already declare the precise paper boundary in
+// All ten Bible designs already declare the precise paper boundary in
 // book-art.mjs. Reuse that SVG path instead of guessing at a rectangular mask.
 let curlId=0;
 function addPaperMasks(scene,spread,count){

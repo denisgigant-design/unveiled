@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-appearance="dark"><head><script>if(!location.hash)history.replaceState(history.state,"",location.pathname+location.search+"#home");</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07111f"><meta name="description" content="Unveiled. Scripture, music, prayer and a faith lived out. Read the Bible, explore its world and grow through play."><title>Unveiled — Beyond the veil. Into the light.</title><link rel="icon" href="assets/unveiled-logo.jpg" type="image/jpeg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="refinement.css?v=unveiled11"><link rel="stylesheet" href="appearance.css?v=unveiled8"><link rel="stylesheet" href="visuals.css?v=unveiled36"><link rel="stylesheet" href="fellowship.css?v=unveiled8"><link rel="stylesheet" href="edition.css?v=unveiled39"><link rel="stylesheet" href="media-room.css?v=unveiled12"><link rel="stylesheet" href="spaces.css?v=unveiled17"><link rel="stylesheet" href="word-study.css?v=unveiled18"><link rel="stylesheet" href="book-upgrade.css?v=unveiled39"><link rel="stylesheet" href="cover-transition.css?v=unveiled36"><link rel="preload" as="image" href="assets/veil-blue.jpg"><script type="importmap">{"imports":{"./reader.js?v=unveiled18":"./reader.js?v=unveiled38","./book-reader.mjs?v=unveiled16":"./book-reader.mjs?v=unveiled38","./visuals.js?v=unveiled16":"./visuals.js?v=unveiled39"}}</script><style>
+<!doctype html><html lang="en" data-appearance="dark"><head><script>if(!location.hash)history.replaceState(history.state,"",location.pathname+location.search+"#home");</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07111f"><meta name="description" content="Unveiled. Scripture, music, prayer and a faith lived out. Read the Bible, explore its world and grow through play."><title>Unveiled — Beyond the veil. Into the light.</title><link rel="icon" href="assets/unveiled-logo.jpg" type="image/jpeg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="refinement.css?v=unveiled11"><link rel="stylesheet" href="appearance.css?v=unveiled8"><link rel="stylesheet" href="visuals.css?v=unveiled36"><link rel="stylesheet" href="fellowship.css?v=unveiled8"><link rel="stylesheet" href="edition.css?v=unveiled40"><link rel="stylesheet" href="media-room.css?v=unveiled12"><link rel="stylesheet" href="spaces.css?v=unveiled17"><link rel="stylesheet" href="word-study.css?v=unveiled18"><link rel="stylesheet" href="book-upgrade.css?v=unveiled39"><link rel="stylesheet" href="cover-transition.css?v=unveiled36"><link rel="preload" as="image" href="assets/veil-blue.jpg"><script type="importmap">{"imports":{"./reader.js?v=unveiled18":"./reader.js?v=unveiled38","./book-reader.mjs?v=unveiled16":"./book-reader.mjs?v=unveiled40","./book-reader.mjs?v=unveiled6pol":"./book-reader.mjs?v=unveiled40","./book-art.mjs?v=unveiled38":"./book-art.mjs?v=unveiled40","./book-art.mjs?v=unveiled30":"./book-art.mjs?v=unveiled40","./visuals.js?v=unveiled16":"./visuals.js?v=unveiled39"}}</script><style>
 /* Unveiled / Discovery v42: full-bleed hero, five evenly spaced large Bibles, black stage. */
 body[data-page="home"] {
   background: #000 !important;
@@ -99,6 +99,11 @@ body[data-page="home"] .discover-bible:nth-child(2) { --book-glow: 22,206,104; }
 body[data-page="home"] .discover-bible:nth-child(3) { --book-glow: 39,107,255; }
 body[data-page="home"] .discover-bible:nth-child(4) { --book-glow: 255,56,160; }
 body[data-page="home"] .discover-bible:nth-child(5) { --book-glow: 156,68,250; }
+body[data-page="home"] .discover-bible:nth-child(6) { --book-glow: 232,185,62; }
+body[data-page="home"] .discover-bible:nth-child(7) { --book-glow: 23,184,166; }
+body[data-page="home"] .discover-bible:nth-child(8) { --book-glow: 240,138,36; }
+body[data-page="home"] .discover-bible:nth-child(9) { --book-glow: 243,229,195; }
+body[data-page="home"] .discover-bible:nth-child(10) { --book-glow: 120,128,140; }
 body[data-page="home"] .discover-bible::before {
   content: "";
   position: absolute;
@@ -163,7 +168,12 @@ const editions = [
   ['green','Green'],
   ['navy','Blue'],
   ['pink','Pink'],
-  ['purple','Purple']
+  ['purple','Purple'],
+  ['gold','Gold'],
+  ['teal','Teal'],
+  ['amber','Amber'],
+  ['cream','Cream'],
+  ['black','Black']
 ];
 const main = document.querySelector('#main');
 let openSelectedEdition = false;
@@ -386,6 +396,11 @@ body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-
 body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="red"] i{background:#ff555e}
 body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="green"] i{background:#42d68e}
 body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="purple"] i{background:#ad6af6}
+body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="gold"] i{background:#e8b93e}
+body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="teal"] i{background:#17b8a6}
+body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="amber"] i{background:#f08a24}
+body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="cream"] i{background:#f3e5c3}
+body[data-page="bible"] #reader-workspace .book-colour-choices button[data-book-colour="black"] i{background:#26292f}
 body[data-page="bible"] #reader-workspace .book-colour-choices button[aria-pressed="true"]{
   border-color:#f3f5fd!important;
   box-shadow:0 0 12px color-mix(in srgb,var(--bible-swatch) 65%,transparent)!important;
@@ -1631,7 +1646,12 @@ body[data-page] #sidebar .nav-item:focus-visible {
     red:{accent:'#ff7179',ink:'#23060c'},
     green:{accent:'#4cdb9e',ink:'#092619'},
     pink:{accent:'#ff80c0',ink:'#30101f'},
-    purple:{accent:'#c591ff',ink:'#210c39'}
+    purple:{accent:'#c591ff',ink:'#210c39'},
+    gold:{accent:'#e8b93e',ink:'#2e2104'},
+    teal:{accent:'#2fd4c4',ink:'#042726'},
+    amber:{accent:'#f59a3c',ink:'#2e1804'},
+    cream:{accent:'#f3e5c3',ink:'#33291a'},
+    black:{accent:'#9aa1ab',ink:'#101216'}
   };
   const saveKey='unveiled.sidebar.last-bible-colour';
   const legacyKey='unveiled.v1.book-colour';
@@ -1776,14 +1796,14 @@ body[data-page="home"] #main{padding:0!important}
 body[data-page="home"] .discover-gallery.uv5-stage{position:fixed!important;left:var(--stage-x,0px)!important;top:var(--stage-y,0px)!important;width:var(--stage-w,100vw)!important;height:var(--stage-h,100dvh)!important;max-width:none!important;max-height:none!important;display:block!important;overflow:hidden!important;isolation:isolate;background:#000!important;touch-action:none!important;overscroll-behavior:none!important;margin:0!important;padding:0!important;z-index:1;user-select:none;-webkit-user-select:none}
 body[data-page="home"] .uv5-stage .discover-knights{position:absolute!important;left:50%!important;top:var(--knight-y,4%)!important;width:var(--knight-w,100%)!important;height:var(--knight-h,65%)!important;transform:translateX(-50%);background:transparent!important;pointer-events:none;z-index:1!important}
 body[data-page="home"] .uv5-stage .discover-knights img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;pointer-events:none}
-body[data-page="home"] .uv5-stage .discover-bibles{position:absolute!important;top:var(--book-y,56%)!important;left:50%!important;width:var(--row-w,100%)!important;max-width:none!important;height:var(--book-h,28%)!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start!important;gap:0!important;margin:0!important;padding:0!important;z-index:2!important;overflow:visible!important;touch-action:none!important}
+body[data-page="home"] .uv5-stage .discover-bibles{position:absolute!important;top:var(--book-y,56%)!important;left:50%!important;width:var(--row-w,100%)!important;max-width:none!important;height:var(--book-h,28%)!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:start!important;gap:0!important;margin:0!important;padding:0!important;z-index:2!important;overflow:visible!important;touch-action:none!important}
 body[data-page="home"] .uv5-stage .discover-bible{height:100%!important;min-height:0!important;margin:0!important;padding:0!important;gap:0!important;transition:none!important;transform:translate3d(0,var(--rise,0px),0) scale(var(--zoom,1)) rotate(var(--tilt,0deg))!important;transform-origin:center 75%;will-change:transform;z-index:var(--depth,2)!important;touch-action:none!important;-webkit-tap-highlight-color:transparent;cursor:pointer;overflow:visible!important}
 body[data-page="home"] .uv5-stage .discover-bible::before{opacity:.50;filter:blur(12px);width:108%;height:80%}
-body[data-page="home"] .uv5-stage .discover-bible img{width:124%!important;height:calc(var(--book-h,150px) - 17px)!important;object-fit:contain!important;pointer-events:none!important;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 9px 11px #0009)}
+body[data-page="home"] .uv5-stage .discover-bible img{width:124%!important;height:calc(var(--book-h,300px)/2 - 17px)!important;object-fit:contain!important;pointer-events:none!important;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 9px 11px #0009)}
 body[data-page="home"] .uv5-stage .discover-bible span{font-size:clamp(10px,1.1vw,14px)!important;margin:0!important;line-height:17px!important;pointer-events:none}
 .uv5-stage *{touch-action:none!important;-webkit-touch-callout:none}
 .uv5-stage .uv5-hint{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#a3a3a3;font:10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none;z-index:3;margin:0}
-@media(max-width:700px){body[data-page="home"] .uv5-stage .discover-bible img{width:141%!important}}
+@media(max-width:700px){body[data-page="home"] .uv5-stage .discover-bible img{width:128%!important}}
 
 </style>
 <script id="unveiled-cover-wave-v5">
@@ -1793,12 +1813,12 @@ const root=document.documentElement,main=document.getElementById('main'), reduce
 if(!main)return;
 let stage=null,books=[],knights=null,raf=0,last=0,start=0,fitQueued=false,lastInput=0,active=false,px=0,down=null,releaseAt=0,scrollPos=null,suppressUntil=0;
 function home(){return document.body.dataset.page==='home'||(!document.body.dataset.page&&(!location.hash||location.hash==='#home'));}
-function fit(){fitQueued=false;if(!stage?.isConnected)return;const r=main.getBoundingClientRect(),v=window.visualViewport,w=v?.width||innerWidth,h=v?.height||innerHeight;const x=Math.max(0,Math.min(w-1,r.left)),y=Math.max(0,Math.min(h-1,r.top));const sw=Math.max(1,Math.min(w,r.right)-x),sh=Math.max(1,h-y);const ratio=knights?.naturalWidth&&knights?.naturalHeight?knights.naturalWidth/knights.naturalHeight:1.7;const portrait=sw/sh<1;const rowW=Math.min(sw,sh*(portrait?1.8:2.8));const bookH=Math.min(sh*.39,rowW*.275);const imageW=Math.min(sw,sh*.76*ratio);const imageH=imageW/ratio;const overlap=Math.min(bookH*.47,imageH*.34);const total=imageH+bookH-overlap;const imageY=Math.max(3,(sh-total)*.45),bookY=imageY+imageH-overlap;for(const [k,val] of Object.entries({'stage-x':x,'stage-y':y,'stage-w':sw,'stage-h':sh,'knight-y':imageY,'knight-w':imageW,'knight-h':imageH,'row-w':rowW,'book-y':bookY,'book-h':bookH}))stage.style.setProperty('--'+k,val+'px');}
+function fit(){fitQueued=false;if(!stage?.isConnected)return;const r=main.getBoundingClientRect(),v=window.visualViewport,w=v?.width||innerWidth,h=v?.height||innerHeight;const x=Math.max(0,Math.min(w-1,r.left)),y=Math.max(0,Math.min(h-1,r.top));const sw=Math.max(1,Math.min(w,r.right)-x),sh=Math.max(1,h-y);const ratio=knights?.naturalWidth&&knights?.naturalHeight?knights.naturalWidth/knights.naturalHeight:1.7;const portrait=sw/sh<1;const rowW=Math.min(sw,sh*(portrait?1.8:2.8));const bookH=Math.min(sh*.58,rowW*.55);const imageW=Math.min(sw,sh*.76*ratio);const imageH=imageW/ratio;const overlap=Math.min(bookH*.22,imageH*.34);const total=imageH+bookH-overlap;const imageY=Math.max(3,(sh-total)*.45),bookY=imageY+imageH-overlap;for(const [k,val] of Object.entries({'stage-x':x,'stage-y':y,'stage-w':sw,'stage-h':sh,'knight-y':imageY,'knight-w':imageW,'knight-h':imageH,'row-w':rowW,'book-y':bookY,'book-h':bookH}))stage.style.setProperty('--'+k,val+'px');}
 function queueFit(){if(!fitQueued){fitQueued=true;requestAnimationFrame(fit)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;stage=null;books=[];knights=null;down=null;active=false;scrollPos=null;root.classList.remove('uv5-home')}
 function reconcile(){const next=home()&&main.querySelector('.discover-gallery');if(!next){if(stage)stop();return}if(next===stage)return;stop();stage=next;stage.classList.add('uv5-stage');root.classList.add('uv5-home');knights=stage.querySelector('.discover-knights img');if(knights){knights.draggable=false;knights.addEventListener('load',queueFit,{once:true})}books=[...stage.querySelectorAll('.discover-bible[data-book-colour]')].map((el,i)=>{const img=el.querySelector('img');if(img)img.draggable=false;return{el,i,y:reduced?0:100,v:0,z:1,vz:0}});const hint=document.createElement('p');hint.className='uv5-hint';hint.textContent=matchMedia('(pointer:coarse)').matches?'Swipe across the Bibles · Tap to read':'Move across the Bibles · Click to read';stage.append(hint);start=last=lastInput=performance.now();releaseAt=0;fit();window.scrollTo(0,0);raf=requestAnimationFrame(animate)}
-function centre(b){const row=b.el.parentElement.getBoundingClientRect();return row.left+(b.i+.5)*row.width/books.length;}
-function animate(now){raf=0;if(!stage?.isConnected||!home()){stop();return}const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(releaseAt&&now>=releaseAt){active=false;releaseAt=0}const h=stage.clientHeight,row=books[0]?.el.parentElement.getBoundingClientRect();let x=px,influence=active;if(!reduced&&!down&&now-lastInput>4000&&row){x=row.left+row.width*(.1+.8*(Math.sin((now-start)*.00082)+1)/2);influence=true}const sigma=Math.max(24,(row?.width||stage.clientWidth)*.19),amp=Math.min(h*.23,Math.max(32,(row?.height||110)*.68));for(const b of books){const d=(centre(b)-x)/sigma, lift=influence?Math.exp(-d*d):0;const intro=!reduced&&now-start<120+(4-b.i)*95;const target=intro?Math.min(h*.32,165):-amp*lift,zoom=1+.08*lift;const step=dt/4;for(let j=0;j<4;j++){b.v+=((target-b.y)*70-b.v*12.5)*step;b.y+=b.v*step;b.vz+=((zoom-b.z)*70-b.vz*12.5)*step;b.z+=b.vz*step}b.el.style.setProperty('--rise',b.y.toFixed(2)+'px');b.el.style.setProperty('--zoom',b.z.toFixed(4));b.el.style.setProperty('--tilt',Math.max(-3,Math.min(3,b.v*.015)).toFixed(2)+'deg');b.el.style.setProperty('--depth',String(2+Math.round(lift*10)))}raf=requestAnimationFrame(animate)}
+function centre(b){const row=b.el.parentElement.getBoundingClientRect();return row.left+((b.i%5)+.5)*row.width/5;}
+function animate(now){raf=0;if(!stage?.isConnected||!home()){stop();return}const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(releaseAt&&now>=releaseAt){active=false;releaseAt=0}const h=stage.clientHeight,row=books[0]?.el.parentElement.getBoundingClientRect();let x=px,influence=active;if(!reduced&&!down&&now-lastInput>4000&&row){x=row.left+row.width*(.1+.8*(Math.sin((now-start)*.00082)+1)/2);influence=true}const sigma=Math.max(24,(row?.width||stage.clientWidth)*.19),amp=Math.min(h*.13,Math.max(22,((row?.height||220)/2)*.5));for(const b of books){const d=(centre(b)-x)/sigma, lift=influence?Math.exp(-d*d):0;const intro=!reduced&&now-start<120+(4-(b.i%5))*95;const target=intro?Math.min(h*.2,110):-amp*lift,zoom=1+.08*lift;const step=dt/4;for(let j=0;j<4;j++){b.v+=((target-b.y)*70-b.v*12.5)*step;b.y+=b.v*step;b.vz+=((zoom-b.z)*70-b.vz*12.5)*step;b.z+=b.vz*step}b.el.style.setProperty('--rise',b.y.toFixed(2)+'px');b.el.style.setProperty('--zoom',b.z.toFixed(4));b.el.style.setProperty('--tilt',Math.max(-3,Math.min(3,b.v*.015)).toFixed(2)+'deg');b.el.style.setProperty('--depth',String(2+Math.round(lift*10)))}raf=requestAnimationFrame(animate)}
 function set(x){px=x;active=true;lastInput=performance.now();releaseAt=0;scrollPos=null}
 function pick(x,y){return document.elementFromPoint(x,y)?.closest('.discover-bible[data-book-colour]')}
 function begin(e){if(!stage?.contains(e.target)||e.isPrimary===false||e.button!==0)return;down={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,book:pick(e.clientX,e.clientY)};set(e.clientX);try{stage.setPointerCapture(e.pointerId)}catch{}if(e.cancelable)e.preventDefault()}

@@ -1,5 +1,5 @@
 import {imageButton} from './visuals.js?v=unveiled9';
-import {veilPanels} from './veil-art.mjs?v=unveiled8';
+import {veilPanels} from './veil-art.mjs?v=unveiled41';
 
 function gardenArt(kind,viewBox,label=''){
  return `<svg class="garden-art garden-${kind}" viewBox="${viewBox}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} focusable="false">

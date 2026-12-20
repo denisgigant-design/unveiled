@@ -1,6 +1,6 @@
-/* The photographed veil panels are clipped independently and open over the page. */
+/* Two separately generated transparent veil panels: start closed, part and gather. */
 .opening-veil {
-  --opening-duration:2.16s;
+  --opening-duration:2.6s;
   --veil-dark:#07142e;
   --veil-light:#1c70af;
   position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;isolation:isolate
@@ -13,18 +13,29 @@
   background:radial-gradient(ellipse at 50% 53%,var(--veil-light),var(--veil-dark) 70%);
   animation:veil-background var(--opening-duration) ease-in-out both
 }
-.opening-art,.garden-drapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.opening-art{position:absolute;inset:0;margin:auto;width:min(100%,126svh);height:100%;perspective:1700px}
-.veil-panel{display:block;width:100%;height:100%;min-width:0;overflow:hidden}
+/* seam of light where the panels meet, widens as they part */
+.opening-veil::after{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,#ffe9bb 22%,#fff6dd 50%,#ffe9bb 78%,transparent);
+  filter:blur(2px);opacity:0;
+  animation:veil-seam var(--opening-duration) ease-in-out both
+}
+.opening-art{position:absolute;inset:0;overflow:hidden}
+.garden-drapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.veil-panel{display:block;min-width:0;user-select:none;-webkit-user-drag:none}
+.garden-drapes .veil-panel{width:100%;height:100%;object-fit:cover}
+.garden-drapes .veil-panel-left{object-position:left center}
+.garden-drapes .veil-panel-right{object-position:right center}
 .opening-art .veil-panel{
+  position:absolute;top:0;height:100%;width:min(74vw,720px);object-fit:fill;
   filter:drop-shadow(0 13px 25px #0009);
-  animation-duration:var(--opening-duration);animation-timing-function:cubic-bezier(.63,.03,.31,1);
+  animation-duration:var(--opening-duration);animation-timing-function:cubic-bezier(.68,.02,.24,1);
   animation-fill-mode:both;will-change:transform,opacity
 }
-.opening-art .veil-panel-left{transform-origin:top left;animation-name:veil-slide-left}
-.opening-art .veil-panel-right{transform-origin:top right;animation-name:veil-slide-right}
+.opening-art .veil-panel-left{left:0;object-position:left center;transform-origin:left center;animation-name:veil-slide-left}
+.opening-art .veil-panel-right{right:0;object-position:right center;transform-origin:right center;animation-name:veil-slide-right}
 .opening-identity{
-  position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:16px;
+  position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:16px;z-index:2;
   color:#ffe6b0;text-shadow:0 2px 20px var(--veil-dark);
   animation:veil-identity var(--opening-duration) ease-out both
 }
@@ -37,18 +48,22 @@
   padding-block-end:calc(env(safe-area-inset-bottom,0px) + clamp(18px,4svh,42px))
 }
 @keyframes veil-slide-left{
-  0%,12%{transform:translateX(12%) rotateY(-4deg)}
-  70%{opacity:1}
-  100%{transform:translateX(-112%) rotateY(28deg);opacity:0}
+  0%,16%{transform:translateX(13%) scaleX(1);opacity:1}
+  30%{transform:translateX(9%) scaleX(.985)}
+  78%{opacity:1}
+  100%{transform:translateX(-108%) scaleX(.8);opacity:0}
 }
 @keyframes veil-slide-right{
-  0%,12%{transform:translateX(-12%) rotateY(4deg)}
-  70%{opacity:1}
-  100%{transform:translateX(112%) rotateY(-28deg);opacity:0}
+  0%,16%{transform:translateX(-13%) scaleX(1);opacity:1}
+  30%{transform:translateX(-9%) scaleX(.985)}
+  78%{opacity:1}
+  100%{transform:translateX(108%) scaleX(.8);opacity:0}
 }
-@keyframes veil-background{0%,25%{opacity:1}87%,100%{opacity:0}}
-@keyframes veil-identity{0%,19%{opacity:1}57%,100%{opacity:0;transform:translateY(-9px) scale(.95)}}
+@keyframes veil-seam{0%,16%{opacity:0;width:3px}30%{opacity:.95;width:6px}62%{opacity:.55;width:44px}88%,100%{opacity:0;width:90px}}
+@keyframes veil-background{0%,34%{opacity:1}90%,100%{opacity:0}}
+@keyframes veil-identity{0%,24%{opacity:1}60%,100%{opacity:0;transform:translateY(-9px) scale(.95)}}
 .opening-veil[data-waiting]::before,
+.opening-veil[data-waiting]::after,
 .opening-veil[data-waiting] :is(.veil-panel,.opening-identity){animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.opening-veil{display:none}}
 .garden-drapes{overflow:hidden;opacity:.64}

@@ -1,7 +1,7 @@
 import {esc,EN_BOOKS,PL_BOOKS,VERSIONS} from './core.mjs';
 import {palm,wordmark,veilMark} from './brand-assets.mjs?v=unveiled6';
 import {bookColourChoices,bookCoverImage,syncBookColour} from './book-reader.mjs?v=unveiled16';
-import {veilSource,veilPanels} from './veil-art.mjs?v=unveiled8';
+import {veilSources,veilPanels} from './veil-art.mjs?v=unveiled41';
 
 const pictures={
  night:{file:'knights-night.png',title:'The Unveiled world',alt:'Two silver knights and the gold Unveiled Music knight against a black background'},
@@ -187,10 +187,8 @@ export function initVisuals(ctx){
    el.removeAttribute('data-waiting');
    openingTimer=setTimeout(clearOpening,2500);
   }
-  const art=new Image();
-  art.src=veilSource(theme);
-  openingTimer=setTimeout(reveal,480);
-  art.decode().then(reveal,reveal);
+  openingTimer=setTimeout(reveal,900);
+  Promise.all(veilSources(theme).map(src=>{const art=new Image();art.src=src;return art.decode().catch(()=>{});})).then(reveal,reveal);
  }
  document.addEventListener('click',event=>{
   const picture=event.target.closest('[data-brand-image]');

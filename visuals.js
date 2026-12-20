@@ -1,7 +1,7 @@
 import {esc,EN_BOOKS,PL_BOOKS,VERSIONS} from './core.mjs';
 import {palm,wordmark,veilMark} from './brand-assets.mjs?v=unveiled6';
 import {bookColourChoices,bookCoverImage,syncBookColour} from './book-reader.mjs?v=unveiled16';
-import {veilSources,veilPanels} from './veil-art.mjs?v=unveiled41';
+import {veilSources,veilPanels} from './veil-art.mjs?v=unveiled42';
 
 const pictures={
  night:{file:'knights-night.png',title:'The Unveiled world',alt:'Two silver knights and the gold Unveiled Music knight against a black background'},
